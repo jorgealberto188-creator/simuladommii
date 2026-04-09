@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Simulado Radiologia - Técnico em Radiologia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e0eafc 0%, #cfdef3 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 30px 20px;
+            color: #1a2c3e;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffffdd;
+            backdrop-filter: blur(1px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.3);
+            overflow: hidden;
+            padding: 1.8rem 2rem;
+            background: white;
+            transition: all 0.2s;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            color: #0a4b6e;
+            border-left: 7px solid #2c7da0;
+            padding-left: 20px;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub {
+            color: #2c5a74;
+            margin-bottom: 2rem;
+            border-bottom: 2px dashed #bdd4e7;
+            padding-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .student-area {
+            background: #f0f7fc;
+            padding: 1rem 1.8rem;
+            border-radius: 40px;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .student-area label {
+            font-weight: 700;
+            color: #0f4c5f;
+            font-size: 1.1rem;
+        }
+
+        #studentName {
+            flex: 2;
+            min-width: 200px;
+            padding: 12px 18px;
+            border: 1px solid #b9d4ec;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: white;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        #studentName:focus {
+            border-color: #2c7da0;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44,125,160,0.2);
+        }
+
+        .quiz-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            margin-bottom: 1.8rem;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            border: 1px solid #e2edf7;
+            transition: all 0.2s;
+        }
+
+        .quiz-card:hover {
+            border-color: #b9d4ec;
+            box-shadow: 0 12px 18px -8px rgba(0,0,0,0.1);
+        }
+
+        .question-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            background: #f4fafd;
+            padding: 0.6rem 1rem;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+            color: #004070;
+        }
+
+        .alternativas {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            padding-left: 1rem;
+        }
+
+        .alternativas label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.4rem 0.4rem 0;
+            border-radius: 28px;
+            transition: background 0.1s;
+        }
+
+        .alternativas input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #2c7da0;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 18px;
+            margin: 30px 0 20px;
+        }
+
+        button {
+            background: #1e6f5c;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-family: inherit;
+            border: 1px solid #ffffff50;
+        }
+
+        button:hover {
+            background: #0f5444;
+            transform: scale(1.02);
+        }
+
+        #finalizarBtn {
+            background: #2c7da0;
+        }
+
+        #finalizarBtn:hover {
+            background: #1f5e7a;
+        }
+
+        #resetBtn {
+            background: #5f6c7a;
+        }
+
+        #resetBtn:hover {
+            background: #3e4a57;
+        }
+
+        .result-area {
+            background: #eef3fa;
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            margin-top: 1.8rem;
+            border-left: 6px solid #2c7da0;
+            transition: 0.2s;
+        }
+
+        .gabarito-area {
+            background: #fef7e0;
+            margin-top: 1rem;
+            border-radius: 1.2rem;
+            padding: 1rem 1.5rem;
+            border-left: 5px solid #e6b422;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .score-badge {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #155f6b;
+        }
+
+        .print-btn {
+            background: #2b5e3b;
+            margin-top: 1rem;
+            margin-right: 1rem;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border-color: #cbdde9;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #3d6b89;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem;
+            }
+            .quiz-card {
+                padding: 1rem;
+            }
+            button {
+                padding: 8px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📄 Simulado Técnico em Radiologia</h1>
+    <div class="sub">Baseado em questões oficiais | Sistema Esquelético, Posicionamento e Incidências</div>
+
+    <div class="student-area">
+        <label>👤 Nome do aluno:</label>
+        <input type="text" id="studentName" placeholder="Digite seu nome completo" autocomplete="off">
+    </div>
+
+    <form id="quizForm">
+        <!-- As questões serão inseridas via JS para melhor organização -->
+        <div id="questionsContainer"></div>
+    </form>
+
+    <div class="btn-group">
+        <button type="button" id="finalizarBtn">✅ Finalizar Simulado</button>
+        <button type="button" id="resetBtn">🔄 Refazer Simulado</button>
+    </div>
+
+    <div id="resultPanel" class="result-area hidden">
+        <div id="performanceContent"></div>
+        <div id="gabaritoContent" class="gabarito-area hidden"></div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;">
+            <button id="printPDFBtn" class="print-btn">🖨️ Imprimir / Salvar PDF</button>
+        </div>
+    </div>
+    <footer>Simulado interativo - Gabarito somente após conclusão. Boa prova!</footer>
+</div>
+
+<script>
+    // Dados completos das 10 questões (com enunciado, alternativas e gabarito correto)
+    const questoesData = [
+        { // Q1
+            texto: "1. Os derrames articulares ocorrem quando há sangramento dentro da articulação (hemartrose) ou aumento do líquido sinovial (hidrartrose). Assinale a projeção radiográfica MAIS adequada para avaliação do joelho em suspeita de derrame articular.",
+            alternativas: ["A) AP do joelho", "B) Incidência em Rosemberg", "C) Perfil do joelho", "D) Oblíqua do joelho", "E) Axial da patela (Merchant)"],
+            correta: "B"
+        },
+        { // Q2
+            texto: "2. Sobre a incidência em AP dos dedos do pé e posicionamento: I - fraturas/deslocamentos são facilmente observados; II - posicionamento em decúbito dorsal ou sentado, joelhos flexionados; III - RC perpendicular e angulação 10 a 15 graus em direção ao calcâneo. É correto o que se afirma em:",
+            alternativas: ["A) I, II e III", "B) I e II, apenas", "C) I e III, apenas", "D) III, apenas"],
+            correta: "C"
+        },
+        { // Q3
+            texto: "3. Em relação às incidências adicionais utilizadas em radiologia, assinale a alternativa INCORRETA:",
+            alternativas: ["A) Incidência plantodorsal axial é utilizada para estudo do calcâneo", "B) Incidência dorsoplantar do pé descreve a via do RC da superfície posterior para anterior", "C) Incidência transtorácica lateral para ombro", "D) Incidência parietoacantial: RC penetra parietal e sai pela junção nariz/lábio", "E) Incidências submentovértice e vértice submentoniana para crânio/mandíbula"],
+            correta: "B"
+        },
+        { // Q4
+            texto: "4. Na radiologia, algumas incidências recebem nome de quem as descobriu. No método de Béclere, qual a região de interesse?",
+            alternativas: ["A) Joelho", "B) Sacro", "C) Quadril", "D) Articulação coxofemoral", "E) Pelve"],
+            correta: "A"
+        },
+        { // Q5
+            texto: "5. 'Angule caudalmente o RC, 30° do plano horizontal (para os fêmures), direcionado para ponto médio entre as patelas. Este posicionamento refere-se a qual método bilateral?'",
+            alternativas: ["A) Método bilateral de Merchant", "B) Método bilateral de Settegast", "C) Método bilateral de Hughston", "D) Método bilateral de Hobbis modificado"],
+            correta: "A"
+        },
+        { // Q6
+            texto: "6. Como deve ser realizado o posicionamento das estruturas para obtenção de uma incidência PA Verdadeira da patela?",
+            alternativas: ["A) Alinhar a linha interepicondilar paralela ao filme, requerendo ~5° de rotação do joelho anterior.", "B) Certificar-se que não haja rotação da perna e do joelho."],
+            correta: "A"
+        },
+        { // Q7
+            texto: "7. Incidência para Joelho (Túnel View) em Decúbito Ventral: RC, flexão do joelho, angulação e direção corretas?",
+            alternativas: ["A) RC perpendicular; joelhos flexionados 10° a 30°; angulação 40° a 50°; cranial", "B) RC perpendicular; joelhos flexionados 40° a 50°; angulação 40° a 50°; caudal", "C) RC perpendicular; joelhos flex 40°-50°; angulação 40°-50°; cranial", "D) RC perpendicular; joelhos flex 10°-30°; angulação 40°-50°; caudal"],
+            correta: "B"
+        },
+        { // Q8
+            texto: "8. Acerca da finalidade da Incidência de Broden, assinale a alternativa correta:",
+            alternativas: ["A) Visualizar lesões na região do tálus e calcâneo", "B) Visualizar lesões nos maléolos", "C) Visualizar lesões nos cuneiformes", "D) Visualizar o espaço articular calcâneo-cuboide"],
+            correta: "A"
+        },
+        { // Q9
+            texto: "9. Na incidência de tunnel view (semiaxial póstero-anterior do joelho), um parâmetro de avaliação técnica correta é:",
+            alternativas: ["A) fíbula estar adiante do fêmur", "B) patela superposta no terço inferior da tíbia", "C) fossa intercondilar aparecer sem superposição da patela", "D) ligamentos cruzados densos", "E) meniscos calcificados"],
+            correta: "C"
+        },
+        { // Q10
+            texto: "10. (COMPERVE/SESAP-RN) Baseado na imagem fornecida (ângulos de membro inferior) e posicionamento específico, assinale a opção correta de angulação ou finalidade (questão adaptada). Considerando a técnica padrão para certas incidências do joelho ou tornozelo, qual é a angulação frequentemente empregada em perfil de joelho para visualização do espaço articular? Conforme consenso, marque a alternativa correta de acordo com os padrões:",
+            alternativas: ["A) 10°", "B) 20°", "C) 05°", "D) 15°"],
+            correta: "C"
+        }
+    ];
+
+    // Gabarito completo para referência (letras)
+    const gabaritoLetras = questoesData.map(q => q.correta);
+
+    // Container
+    const questionsContainer = document.getElementById('questionsContainer');
+    const finalizarBtn = document.getElementById('finalizarBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultPanel = document.getElementById('resultPanel');
+    const performanceContent = document.getElementById('performanceContent');
+    const gabaritoContent = document.getElementById('gabaritoContent');
+    const printPDFBtn = document.getElementById('printPDFBtn');
+
+    let quizFinalizado = false;   // controla se já mostrou resultado
+    let respostasAluno = new Array(questoesData.length).fill(null); // armazena letra escolhida
+
+    // Renderizar todas as questões no DOM
+    function renderQuestions() {
+        questionsContainer.innerHTML = '';
+        questoesData.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'quiz-card';
+            card.setAttribute('data-qidx', idx);
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question-text';
+            questionDiv.innerText = q.texto;
+            card.appendChild(questionDiv);
+
+            const altDiv = document.createElement('div');
+            altDiv.className = 'alternativas';
+            q.alternativas.forEach(alt => {
+                const letra = alt.charAt(0).toUpperCase(); // "A)", "B)" ... extrai letra
+                const valorLetra = letra;
+                const label = document.createElement('label');
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `q${idx}`;
+                radio.value = valorLetra;
+                // se já houver resposta salva (após reset ou recarregamento), marcar
+                if (respostasAluno[idx] === valorLetra) {
+                    radio.checked = true;
+                }
+                radio.addEventListener('change', (e) => {
+                    if (!quizFinalizado) {
+                        respostasAluno[idx] = e.target.value;
+                    } else {
+                        // se já finalizado, impede alteração
+                        e.target.checked = false;
+                        alert("Simulado já finalizado. Clique em 'Refazer Simulado' para nova tentativa.");
+                    }
+                });
+                const span = document.createElement('span');
+                span.innerText = alt;
+                label.appendChild(radio);
+                label.appendChild(span);
+                altDiv.appendChild(label);
+            });
+            card.appendChild(altDiv);
+            questionsContainer.appendChild(card);
+        });
+    }
+
+    // Calcular desempenho e exibir resultado + gabarito
+    function calcularExibirResultado() {
+        // verificar se nome foi preenchido
+        let nomeAluno = document.getElementById('studentName').value.trim();
+        if (nomeAluno === "") {
+            nomeAluno = "Aluno não identificado";
+        }
+
+        let acertos = 0;
+        const detalhes = [];
+        for (let i = 0; i < questoesData.length; i++) {
+            const respostaAluno = respostasAluno[i];
+            const correta = gabaritoLetras[i];
+            const isAcertou = (respostaAluno && respostaAluno === correta);
+            if (isAcertou) acertos++;
+            detalhes.push({
+                num: i+1,
+                resposta: respostaAluno || "Não respondida",
+                correta: correta,
+                acertou: isAcertou
+            });
+        }
+        const total = questoesData.length;
+        const percentual = Math.round((acertos / total) * 100);
+        
+        // Montar painel de desempenho
+        let performanceHtml = `
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <div><strong>👨‍⚕️ Aluno(a):</strong> ${nomeAluno}</div>
+                <div class="score-badge">🎯 ${acertos}/${total} acertos (${percentual}%)</div>
+            </div>
+            <hr>
+            <p><strong>✅ Resultado final:</strong> ${percentual >= 60 ? 'Aprovado' : 'Em recuperação / Estude mais'} </p>
+            <p>📅 Simulado concluído em: ${new Date().toLocaleString()}</p>
+        `;
+        performanceContent.innerHTML = performanceHtml;
+        
+        // Montar gabarito detalhado (com respostas e correções)
+        let gabHtml = `<h3>📖 Gabarito e Correção</h3>`;
+        gabHtml += `<div style="max-height: 400px; overflow-y: auto; padding-right: 5px;">`;
+        detalhes.forEach(d => {
+            const statusIcon = d.acertou ? "✅" : "❌";
+            const respostaExibida = d.resposta !== "Não respondida" ? d.resposta : "—";
+            gabHtml += `
+                <div style="margin-bottom: 1rem; border-bottom: 1px solid #e2cf9c; padding-bottom: 0.6rem;">
+                    <strong>Questão ${d.num}</strong> ${statusIcon}<br>
+                    Sua resposta: ${respostaExibida} &nbsp;|&nbsp; 
+                    <span style="color:#0b5e2e;">Gabarito: ${d.correta}</span><br>
+                    <span style="font-size:0.85rem; color:#3e5d72;">${d.acertou ? "Correto" : "Incorreto"}</span>
+                </div>
+            `;
+        });
+        gabHtml += `</div>`;
+        gabaritoContent.innerHTML = gabHtml;
+        gabaritoContent.classList.remove('hidden');
+        resultPanel.classList.remove('hidden');
+        quizFinalizado = true;
+        
+        // desabilitar todos os radios depois de finalizado para não alterar
+        const allRadios = document.querySelectorAll('#quizForm input[type="radio"]');
+        allRadios.forEach(radio => {
+            radio.disabled = true;
+        });
+    }
+
+    // Finalizar simulado: valida se todas questões foram respondidas? (opcional, mas pode avisar)
+    function finalizarSimulado() {
+        if (quizFinalizado) {
+            alert("O simulado já foi finalizado. Caso queira refazer, clique em 'Refazer Simulado'.");
+            return;
+        }
+        // Verificar se todas foram respondidas (ao menos alguma resposta)
+        let todasRespondidas = true;
+        for (let i = 0; i < respostasAluno.length; i++) {
+            if (respostasAluno[i] === null) {
+                todasRespondidas = false;
+                break;
+            }
+        }
+        if (!todasRespondidas) {
+            if (confirm("Atenção: Você deixou algumas questões sem resposta. Deseja finalizar mesmo assim? (As não respondidas contarão como erro)")) {
+                // prossegue
+            } else {
+                return;
+            }
+        }
+        // Se houver respostas nulas, considerar como não respondida (já no cálculo vai como null)
+        calcularExibirResultado();
+    }
+
+    // Função reset completa: limpa respostas, reativa campos, esconde resultado e limpa nome se quiser (opcional)
+    function resetSimulado() {
+        // limpa array de respostas
+        respostasAluno.fill(null);
+        quizFinalizado = false;
+        // reabilitar todos os radios e desmarcar
+        const allRadios = document.querySelectorAll('#quizForm input[type="radio"]');
+        allRadios.forEach(radio => {
+            radio.disabled = false;
+            radio.checked = false;
+        });
+        // esconder painel de resultado
+        resultPanel.classList.add('hidden');
+        gabaritoContent.classList.add('hidden');
+        performanceContent.innerHTML = '';
+        // Não apagar o nome automaticamente, mas pode manter. 
+        // Caso deseje manter nome apenas.
+        // Re-renderizar as questões para garantir estado visual coerente (opcional, mas recriar os cards preserva)
+        // Entretanto como já temos os radios limpos, ok. Mas se houver inconsistência, renderizamos novamente.
+        // Por segurança, re-renderiza as questões (preserva as respostas vazias)
+        renderQuestions();
+        // Após re-render, as respostasAluno estão todas null, e os eventos estão frescos.
+        // Garantir que nenhum radio fique desabilitado.
+        const newRadios = document.querySelectorAll('#quizForm input[type="radio"]');
+        newRadios.forEach(r => r.disabled = false);
+        // Pequeno ajuste para evitar estado misto
+    }
+
+    // Função para imprimir / salvar PDF (apenas da área de resultado + identificação)
+    function imprimirResultadoPDF() {
+        if (!quizFinalizado) {
+            alert("Você precisa finalizar o simulado primeiro para imprimir o resultado.");
+            return;
+        }
+        const nomeAluno = document.getElementById('studentName').value.trim() || "Aluno";
+        // Criar uma nova janela para impressão focada no resultado + gabarito
+        const conteudoImpressao = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <title>Resultado Simulado Radiologia - ${nomeAluno}</title>
+                <style>
+                    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 2rem; color: #1a2c3e; }
+                    h1 { color: #0a4b6e; border-bottom: 2px solid #bdd4e7; }
+                    .info { background: #f0f7fc; padding: 1rem; border-radius: 1rem; margin-bottom: 1.5rem; }
+                    .gabarito-area-print { margin-top: 2rem; }
+                    .quest-item { margin-bottom: 1rem; border-bottom: 1px solid #ccc; padding-bottom: 0.5rem; }
+                    .acertou { color: #1b7e3a; font-weight: bold; }
+                    .errou { color: #b13b3b; }
+                    hr { margin: 1rem 0; }
+                    .footer { font-size: 0.8rem; text-align: center; margin-top: 2rem; }
+                </style>
+            </head>
+            <body>
+                <h1>📄 Simulado de Radiologia - Resultado Oficial</h1>
+                <div class="info">
+                    <strong>Aluno(a):</strong> ${nomeAluno}<br>
+                    <strong>Data da conclusão:</strong> ${new Date().toLocaleString()}<br>
+                    <strong>Acertos:</strong> ${document.querySelector('.score-badge')?.innerText || '--'}
+                </div>
+                <div class="gabarito-area-print">
+                    <h2>📌 Gabarito comentado</h2>
+                    ${gerarHtmlGabaritoImpressao()}
+                </div>
+                <div class="footer">Documento gerado pelo Simulado Interativo - Técnico em Radiologia</div>
+            </body>
+            </html>
+        `;
+        const win = window.open();
+        win.document.write(conteudoImpressao);
+        win.document.close();
+        win.print();
+    }
+
+    function gerarHtmlGabaritoImpressao() {
+        // obter dados atuais (do estado atual após finalizar)
+        const nome = document.getElementById('studentName').value.trim() || "Aluno";
+        let html = '';
+        for (let i = 0; i < questoesData.length; i++) {
+            const resp = respostasAluno[i] || "Não respondida";
+            const gab = gabaritoLetras[i];
+            const acertou = (respostasAluno[i] && respostasAluno[i] === gab);
+            const status = acertou ? "✔️ Correta" : "❌ Errada";
+            html += `
+                <div class="quest-item">
+                    <strong>Questão ${i+1}:</strong> ${questoesData[i].texto.substring(0, 150)}...<br>
+                    Sua resposta: ${resp} | Gabarito: ${gab} | ${status}
+                </div>
+            `;
+        }
+        return html;
+    }
+
+    // Eventos
+    finalizarBtn.addEventListener('click', finalizarSimulado);
+    resetBtn.addEventListener('click', () => {
+        resetSimulado();
+        // adicional: se necessário resetar nome? não, mas pode limpar se desejado, deixamos.
+        // Apenas foco
+    });
+    printPDFBtn.addEventListener('click', imprimirResultadoPDF);
+    
+    // Inicialização: renderizar questões, e garantir que se houver evento de mudança no nome, não interfira
+    renderQuestions();
+
+    // Proteger tentativa de marcar após finalizado via escuta global também nos radios criados dinamicamente 
+    // já foi implementado dentro do evento change. Contudo como a renderização acontece no reset, tudo ok.
+    // Adicional: caso o usuário tente finalizar sem nome, damos aviso sutil mas não bloqueia.
+    // Melhoria: ao clicar finalizar se nome vazio sugerir preenchimento.
+    const originalFinalizar = finalizarSimulado;
+    window.finalizarSimulado = function() {
+        let nomeInput = document.getElementById('studentName');
+        if (nomeInput.value.trim() === "") {
+            if(confirm("Você não preencheu seu nome. Deseja continuar mesmo assim? O resultado ficará sem identificação.")) {
+                originalFinalizar();
+            }
+        } else {
+            originalFinalizar();
+        }
+    };
+    finalizarBtn.onclick = () => {
+        if (document.getElementById('studentName').value.trim() === "") {
+            if(confirm("Nome não preenchido. Deseja continuar sem nome?")) {
+                finalizarSimulado();
+            }
+        } else {
+            finalizarSimulado();
+        }
+    };
+    
+    // corrigir referência finalizarSimulado original
+    window.finalizarSimuladoOriginal = finalizarSimulado;
+    // pequeno ajuste para evitar duplicidade no escopo
+    finalizarBtn.removeEventListener('click', finalizarSimulado);
+    finalizarBtn.addEventListener('click', () => {
+        if (document.getElementById('studentName').value.trim() === "") {
+            if(confirm("Nome não preenchido. Deseja continuar sem identificação?")) {
+                finalizarSimulado();
+            }
+        } else {
+            finalizarSimulado();
+        }
+    });
+</script>
+</body>
+</html>
